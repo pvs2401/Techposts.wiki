@@ -204,6 +204,48 @@ protocols {
         interface enp65s0f0v0;
     }
 }
+
+[root@octo-test-jcnr-1 ~]# kubectl get -A net-attach-def -o yaml
+apiVersion: v1
+items:
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"net1","namespace":"jcnr"},"spec":{"config":"{ \"cniVersion\":\"0.4.0\", \"name\": \"net1\", \"type\": \"jcnr\", \"args\": { \"vrfName\": \"vpic-cust1\", \"vrfTarget\": \"100:1\" }, \"kubeConfig\":\"/etc/kubernetes/kubelet.conf\" }"}}
+    creationTimestamp: "2023-08-29T17:23:07Z"
+    generation: 1
+    name: net1
+    namespace: jcnr
+    resourceVersion: "2042484"
+    uid: 7f9d3d7e-833d-4597-a150-fd3ff351082d
+  spec:
+    config: '{ "cniVersion":"0.4.0", "name": "net1", "type": "jcnr", "args": { "vrfName":
+      "vpic-cust1", "vrfTarget": "100:1" }, "kubeConfig":"/etc/kubernetes/kubelet.conf"
+      }'
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"k-net1","namespace":"vpic-cust1"},"spec":{"config":"{ \"cniVersion\":\"0.4.0\", \"name\": \"k-net1\", \"type\": \"jcnr\", \"args\": { \"vrfName\": \"vpic-cust1\", \"vrfTarget\": \"100:1\" }, \"ipam\": { \"type\": \"static\", \"capabilities\":{\"ips\":true}, \"addresses\":[ { \"address\":\"192.168.210.21/24\", \"gateway\":\"192.168.210.11\" } ], \"routes\": [ { \"dst\": \"0.0.0.0/0\"}, { \"dst\": \"192.168.0.0/16\", \"gw\": \"192.168.210.11\" } ] }, \"kubeConfig\":\"/etc/kubernetes/kubelet.conf\" }"}}
+    creationTimestamp: "2023-08-29T20:06:00Z"
+    generation: 1
+    name: k-net1
+    namespace: vpic-cust1
+    resourceVersion: "2055383"
+    uid: 1f023fc7-d0a5-4493-87b4-d519fd365feb
+  spec:
+    config: '{ "cniVersion":"0.4.0", "name": "k-net1", "type": "jcnr", "args": { "vrfName":
+      "vpic-cust1", "vrfTarget": "100:1" }, "ipam": { "type": "static", "capabilities":{"ips":true},
+      "addresses":[ { "address":"192.168.210.21/24", "gateway":"192.168.210.11" }
+      ], "routes": [ { "dst": "0.0.0.0/0"}, { "dst": "192.168.0.0/16", "gw": "192.168.210.11"
+      } ] }, "kubeConfig":"/etc/kubernetes/kubelet.conf" }'
+kind: List
+metadata:
+  resourceVersion: ""
+[root@octo-test-jcnr-1 ~]#
 ```
 
 ### JCNR-2
@@ -411,6 +453,51 @@ protocols {
 }
 
 root@octo-test-jcnr-2>
+
+[root@octo-test-jcnr-2 ~]# kubectl get -A net-attach-def -o yaml
+apiVersion: v1
+items:
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"k-net1","namespace":"vpic-cust1"},"spec":{"config":"{ \"cniVersion\":\"0.4.0\", \"name\": \"k-net1\", \"type\": \"jcnr\", \"args\": { \"vrfName\": \"vpic-cust1\", \"vrfTarget\": \"100:1\" }, \"ipam\": { \"type\": \"static\", \"capabilities\":{\"ips\":true}, \"addresses\":[ { \"address\":\"192.168.220.21/24\", \"gateway\":\"192.168.220.11\" } ], \"routes\": [ { \"dst\": \"0.0.0.0/0\"}, { \"dst\": \"192.168.0.0/16\", \"gw\": \"192.168.220.11\" } ] }, \"kubeConfig\":\"/etc/kubernetes/kubelet.conf\" }"}}
+    creationTimestamp: "2023-08-29T20:10:54Z"
+    generation: 1
+    name: k-net1
+    namespace: vpic-cust1
+    resourceVersion: "700010"
+    uid: 00b92355-b587-4e18-9855-a48ffe266325
+  spec:
+    config: '{ "cniVersion":"0.4.0", "name": "k-net1", "type": "jcnr", "args": { "vrfName":
+      "vpic-cust1", "vrfTarget": "100:1" }, "ipam": { "type": "static", "capabilities":{"ips":true},
+      "addresses":[ { "address":"192.168.220.21/24", "gateway":"192.168.220.11" }
+      ], "routes": [ { "dst": "0.0.0.0/0"}, { "dst": "192.168.0.0/16", "gw": "192.168.220.11"
+      } ] }, "kubeConfig":"/etc/kubernetes/kubelet.conf" }'
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"k-net2","namespace":"vpic-cust1"},"spec":{"config":"{ \"cniVersion\":\"0.4.0\", \"name\": \"k-net2\", \"type\": \"jcnr\", \"args\": { \"vrfName\": \"vpic-cust1\", \"vrfTarget\": \"100:1\" }, \"ipam\": { \"type\": \"static\", \"capabilities\":{\"ips\":true}, \"addresses\":[ { \"address\":\"192.168.221.21/24\", \"gateway\":\"192.168.221.11\" } ], \"routes\": [ { \"dst\": \"0.0.0.0/0\"}, { \"dst\": \"192.168.0.0/16\", \"gw\": \"192.168.221.11\" } ] }, \"kubeConfig\":\"/etc/kubernetes/kubelet.conf\" }"}}
+    creationTimestamp: "2023-09-26T17:36:47Z"
+    generation: 2
+    name: k-net2
+    namespace: vpic-cust1
+    resourceVersion: "4854968"
+    uid: 43339250-56b6-4733-8291-b333d9bbd156
+  spec:
+    config: '{ "cniVersion":"0.4.0", "name": "k-net2", "type": "jcnr", "args": { "vrfName":
+      "vpic-cust1", "vrfTarget": "100:1" }, "ipam": { "type": "static", "capabilities":{"ips":true},
+      "addresses":[ { "address":"192.168.221.21/24", "gateway":"192.168.221.11" }
+      ], "routes": [ { "dst": "0.0.0.0/0"}, { "dst": "192.168.0.0/16", "gw": "192.168.221.11"
+      } ] }, "kubeConfig":"/etc/kubernetes/kubelet.conf" }'
+kind: List
+metadata:
+  resourceVersion: ""
+[root@octo-test-jcnr-2 ~]#
+
 ```
 ### JCNR-3
 
@@ -658,5 +745,31 @@ protocols {
 }
 
 root@octo-test-jcnr-3>
+
+[root@octo-test-jcnr-3 ~]# kubectl get -A net-attach-def -o yaml
+apiVersion: v1
+items:
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"k-net1","namespace":"vpic-cust1"},"spec":{"config":"{ \"cniVersion\":\"0.4.0\", \"name\": \"k-net1\", \"type\": \"jcnr\", \"args\": { \"vrfName\": \"vpic-cust1\", \"vrfTarget\": \"100:1\" }, \"ipam\": { \"type\": \"static\", \"capabilities\":{\"ips\":true}, \"addresses\":[ { \"address\":\"192.168.230.21/24\", \"gateway\":\"192.168.230.11\" } ], \"routes\": [ { \"dst\": \"0.0.0.0/0\", \"gw\": \"192.168.230.11\"}, { \"dst\": \"192.168.0.0/16\", \"gw\": \"192.168.230.11\" } ] }, \"kubeConfig\":\"/etc/kubernetes/kubelet.conf\" }"}}
+    creationTimestamp: "2023-08-29T20:14:48Z"
+    generation: 1
+    name: k-net1
+    namespace: vpic-cust1
+    resourceVersion: "28912"
+    uid: 4c74b000-364d-4c5b-8ebc-dcc5902bd596
+  spec:
+    config: '{ "cniVersion":"0.4.0", "name": "k-net1", "type": "jcnr", "args": { "vrfName":
+      "vpic-cust1", "vrfTarget": "100:1" }, "ipam": { "type": "static", "capabilities":{"ips":true},
+      "addresses":[ { "address":"192.168.230.21/24", "gateway":"192.168.230.11" }
+      ], "routes": [ { "dst": "0.0.0.0/0", "gw": "192.168.230.11"}, { "dst": "192.168.0.0/16",
+      "gw": "192.168.230.11" } ] }, "kubeConfig":"/etc/kubernetes/kubelet.conf" }'
+kind: List
+metadata:
+  resourceVersion: ""
+[root@octo-test-jcnr-3 ~]#
 ```
 
